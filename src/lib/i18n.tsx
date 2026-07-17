@@ -61,7 +61,8 @@ const translations = {
     },
     teamSelection: {
       title: "Your churches",
-      subtitle: "Select a church to manage members and finances on this device.",
+      subtitle:
+        "Select a church to manage members and finances on this device.",
       createTeam: "Create church",
       createTeamShort: "Create",
       createFirstTeam: "Create your first church",
@@ -1191,7 +1192,8 @@ const translations = {
       errorSaving: "Não foi possível salvar as alterações",
       teamNameRequired: "O nome da igreja é obrigatório",
       labelCompanyInfoTitle: "Dados da instituição para impressão",
-      labelCompanyInfoDesc: "Esse texto pode aparecer em carteirinhas e certificados.",
+      labelCompanyInfoDesc:
+        "Esse texto pode aparecer em carteirinhas e certificados.",
       labelCompanyInfoPlaceholder: "Ex.: CNPJ, telefone, endereço curto",
       labelLogoTitle: "Logo da igreja para impressão",
       removeLabelLogo: "Remover logo",

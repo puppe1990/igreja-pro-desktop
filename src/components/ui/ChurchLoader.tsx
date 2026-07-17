@@ -39,15 +39,36 @@ function CrossIcon({ px }: { px: number }) {
       className="relative z-10 church-cross-breathe"
     >
       <defs>
-        <linearGradient id="church-cross-fill" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="church-cross-fill"
+          x1="24"
+          y1="4"
+          x2="24"
+          y2="44"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop stopColor="#6D28D9" />
           <stop offset="1" stopColor="#4C1D95" />
         </linearGradient>
       </defs>
       {/* Vertical beam */}
-      <rect x="20.5" y="5" width="7" height="38" rx="3.5" fill="url(#church-cross-fill)" />
+      <rect
+        x="20.5"
+        y="5"
+        width="7"
+        height="38"
+        rx="3.5"
+        fill="url(#church-cross-fill)"
+      />
       {/* Horizontal beam — slightly above center */}
-      <rect x="9" y="14" width="30" height="7" rx="3.5" fill="url(#church-cross-fill)" />
+      <rect
+        x="9"
+        y="14"
+        width="30"
+        height="7"
+        rx="3.5"
+        fill="url(#church-cross-fill)"
+      />
     </svg>
   );
 }
@@ -89,13 +110,7 @@ export function ChurchLoader({
           fill="none"
           aria-hidden="true"
         >
-          <circle
-            cx="24"
-            cy="24"
-            r="21.5"
-            stroke="#EDE9FE"
-            strokeWidth="1.5"
-          />
+          <circle cx="24" cy="24" r="21.5" stroke="#EDE9FE" strokeWidth="1.5" />
           <circle
             cx="24"
             cy="24"

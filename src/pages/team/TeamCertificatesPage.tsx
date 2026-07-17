@@ -49,16 +49,33 @@ export function TeamCertificatesPage() {
 
   return (
     <TeamLayout team={team} activeMenuItem="certificates">
-      <PageHeader title="Certificados e carteirinhas" subtitle="Impressão de documentos para membros" />
+      <PageHeader
+        title="Certificados e carteirinhas"
+        subtitle="Impressão de documentos para membros"
+      />
       <div className="bg-white border border-gray-200 rounded-2xl p-4 max-w-xl space-y-3">
-        <div className="space-y-2"><Label>Membro</Label>
-          <select className={formSelectClass} value={memberId} onChange={(e) => setMemberId(e.target.value)}>
+        <div className="space-y-2">
+          <Label>Membro</Label>
+          <select
+            className={formSelectClass}
+            value={memberId}
+            onChange={(e) => setMemberId(e.target.value)}
+          >
             <option value="">Selecione...</option>
-            {members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            {members.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
           </select>
         </div>
-        <div className="space-y-2"><Label>Tipo de certificado</Label>
-          <select className={formSelectClass} value={certType} onChange={(e) => setCertType(e.target.value)}>
+        <div className="space-y-2">
+          <Label>Tipo de certificado</Label>
+          <select
+            className={formSelectClass}
+            value={certType}
+            onChange={(e) => setCertType(e.target.value)}
+          >
             <option value="membership">Membresia</option>
             <option value="baptism">Batismo</option>
             <option value="dedication">Dedicação</option>
@@ -66,34 +83,51 @@ export function TeamCertificatesPage() {
           </select>
         </div>
         {certType === "custom" && (
-          <div className="space-y-2"><Label>Texto</Label><Input value={customBody} onChange={(e) => setCustomBody(e.target.value)} /></div>
+          <div className="space-y-2">
+            <Label>Texto</Label>
+            <Input
+              value={customBody}
+              onChange={(e) => setCustomBody(e.target.value)}
+            />
+          </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button className={primaryGradientButton} disabled={!member} onClick={() => {
-            if (!member) return;
-            printCertificate({
-              churchName: team.name,
-              logoUrl: team.labelLogoUrl,
-              memberName: member.name,
-              title: titles[certType],
-              body: defaultBodies[certType],
-              dateLabel: new Date().toLocaleDateString("pt-BR"),
-            });
-          }}>
-            <FileBadge className="w-4 h-4 mr-1" />Imprimir certificado
+          <Button
+            className={primaryGradientButton}
+            disabled={!member}
+            onClick={() => {
+              if (!member) return;
+              printCertificate({
+                churchName: team.name,
+                logoUrl: team.labelLogoUrl,
+                memberName: member.name,
+                title: titles[certType],
+                body: defaultBodies[certType],
+                dateLabel: new Date().toLocaleDateString("pt-BR"),
+              });
+            }}
+          >
+            <FileBadge className="w-4 h-4 mr-1" />
+            Imprimir certificado
           </Button>
-          <Button variant="outline" disabled={!member} onClick={() => {
-            if (!member) return;
-            printMemberCard({
-              churchName: team.name,
-              logoUrl: team.labelLogoUrl,
-              memberName: member.name,
-              memberCode: member.memberCode,
-              status: member.status,
-              membershipDate: member.membershipDate,
-              document: member.document,
-            });
-          }}>Imprimir carteirinha</Button>
+          <Button
+            variant="outline"
+            disabled={!member}
+            onClick={() => {
+              if (!member) return;
+              printMemberCard({
+                churchName: team.name,
+                logoUrl: team.labelLogoUrl,
+                memberName: member.name,
+                memberCode: member.memberCode,
+                status: member.status,
+                membershipDate: member.membershipDate,
+                document: member.document,
+              });
+            }}
+          >
+            Imprimir carteirinha
+          </Button>
         </div>
       </div>
     </TeamLayout>

@@ -176,7 +176,9 @@ export function TeamMembersPage() {
             <Label>E-mail</Label>
             <Input
               value={form.email}
-              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, email: e.target.value }))
+              }
             />
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -249,7 +251,9 @@ export function TeamMembersPage() {
             <Label>Observações</Label>
             <Input
               value={form.notes}
-              onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, notes: e.target.value }))
+              }
             />
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}

@@ -18,7 +18,8 @@ export async function listTeamFinancialEntries(
   filters?: { kind?: FinancialKind; startDate?: string; endDate?: string }
 ): Promise<ServiceResult<{ entries: FinancialEntryDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const entries = await financialRepo.listTeamFinancialEntries(
       client,
@@ -49,7 +50,8 @@ export async function createTeamFinancialEntry(
   }
 ): Promise<ServiceResult<{ entry: FinancialEntryDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   if (!payload.kind || !VALID_KINDS.includes(payload.kind)) {
     return {
       ok: false,

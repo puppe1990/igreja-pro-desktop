@@ -9,7 +9,8 @@ export async function listTeamAssets(
   teamId: number
 ): Promise<ServiceResult<{ assets: AssetDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const assets = await assetsRepo.listTeamAssets(client, teamId);
     return { ok: true, data: { assets } };
@@ -33,7 +34,8 @@ export async function createTeamAsset(
   }
 ): Promise<ServiceResult<{ asset: AssetDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   const name = payload.name?.trim();
   if (!name)
     return {

@@ -10,9 +10,15 @@
       body {
         margin: 0;
         min-height: 100%;
-        background: linear-gradient(145deg, #f8fafc 0%, #ffffff 48%, #f5f3ff 100%);
+        background: linear-gradient(
+          145deg,
+          #f8fafc 0%,
+          #ffffff 48%,
+          #f5f3ff 100%
+        );
         font-family:
-          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+          sans-serif;
       }
       #boot-loader {
         position: fixed;
@@ -21,7 +27,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(145deg, #f8fafc 0%, #ffffff 48%, #f5f3ff 100%);
+        background: linear-gradient(
+          145deg,
+          #f8fafc 0%,
+          #ffffff 48%,
+          #f5f3ff 100%
+        );
         transition: opacity 0.35s ease;
       }
       #boot-loader.boot-loader-hide {
@@ -106,8 +117,19 @@
       <div class="boot-shell">
         <div class="boot-orbit">
           <div class="boot-glow"></div>
-          <svg class="boot-ring-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <circle cx="24" cy="24" r="21.5" stroke="#EDE9FE" stroke-width="1.5" />
+          <svg
+            class="boot-ring-svg"
+            viewBox="0 0 48 48"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="24"
+              cy="24"
+              r="21.5"
+              stroke="#EDE9FE"
+              stroke-width="1.5"
+            />
             <circle
               cx="24"
               cy="24"
@@ -126,13 +148,34 @@
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="boot-cross-fill" x1="24" y1="4" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+              <linearGradient
+                id="boot-cross-fill"
+                x1="24"
+                y1="4"
+                x2="24"
+                y2="44"
+                gradientUnits="userSpaceOnUse"
+              >
                 <stop stop-color="#6D28D9" />
                 <stop offset="1" stop-color="#4C1D95" />
               </linearGradient>
             </defs>
-            <rect x="20.5" y="5" width="7" height="38" rx="3.5" fill="url(#boot-cross-fill)" />
-            <rect x="9" y="14" width="30" height="7" rx="3.5" fill="url(#boot-cross-fill)" />
+            <rect
+              x="20.5"
+              y="5"
+              width="7"
+              height="38"
+              rx="3.5"
+              fill="url(#boot-cross-fill)"
+            />
+            <rect
+              x="9"
+              y="14"
+              width="30"
+              height="7"
+              rx="3.5"
+              fill="url(#boot-cross-fill)"
+            />
           </svg>
         </div>
         <div class="boot-label">

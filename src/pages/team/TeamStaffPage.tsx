@@ -118,10 +118,7 @@ export function TeamStaffPage() {
 
   return (
     <TeamLayout team={team} activeMenuItem="staff">
-      <PageHeader
-        title="Usuários"
-        subtitle="Pastores, secretaria e líderes"
-      />
+      <PageHeader title="Usuários" subtitle="Pastores, secretaria e líderes" />
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3">
           <div className="flex items-center justify-between gap-2">
@@ -308,8 +305,7 @@ export function TeamStaffPage() {
           { label: "Telefone", value: viewing?.phone },
           {
             label: "Comissão",
-            value:
-              viewing != null ? `${viewing.commissionPercent}%` : null,
+            value: viewing != null ? `${viewing.commissionPercent}%` : null,
           },
           {
             label: "Ativo",

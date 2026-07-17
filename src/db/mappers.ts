@@ -100,9 +100,7 @@ export function mapVisitorRow(row: Record<string, unknown>): Visitor {
     howKnew: row.how_knew == null ? null : String(row.how_knew),
     notes: row.notes == null ? null : String(row.notes),
     convertedMemberId:
-      row.converted_member_id == null
-        ? null
-        : Number(row.converted_member_id),
+      row.converted_member_id == null ? null : Number(row.converted_member_id),
     createdAt: toDate(row.created_at),
     updatedAt: toDate(row.updated_at),
   };

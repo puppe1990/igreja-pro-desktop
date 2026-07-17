@@ -43,9 +43,7 @@ export async function createVisitor(
   }
 ): Promise<Visitor> {
   const firstVisitSeconds =
-    data.firstVisitAt == null
-      ? null
-      : Math.floor(data.firstVisitAt / 1000);
+    data.firstVisitAt == null ? null : Math.floor(data.firstVisitAt / 1000);
   await client.execute(
     `INSERT INTO visitors (
       team_id, name, phone, email, first_visit_at, how_knew, notes,

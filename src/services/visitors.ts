@@ -10,7 +10,8 @@ export async function listTeamVisitors(
   teamId: number
 ): Promise<ServiceResult<{ visitors: VisitorDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const visitors = await visitorsRepo.listTeamVisitors(client, teamId);
     return { ok: true, data: { visitors } };
@@ -32,7 +33,8 @@ export async function createTeamVisitor(
   }
 ): Promise<ServiceResult<{ visitor: VisitorDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   const name = payload.name?.trim();
   if (!name)
     return {
@@ -75,10 +77,15 @@ export async function updateTeamVisitor(
     };
   }
   try {
-    const visitor = await visitorsRepo.updateVisitor(client, visitorId, teamId, {
-      ...payload,
-      name: payload.name?.trim(),
-    });
+    const visitor = await visitorsRepo.updateVisitor(
+      client,
+      visitorId,
+      teamId,
+      {
+        ...payload,
+        name: payload.name?.trim(),
+      }
+    );
     if (!visitor)
       return { ok: false, error: notFoundError("Visitante não encontrado") };
     return { ok: true, data: { visitor } };
@@ -126,9 +133,14 @@ export async function convertVisitorToMember(
       membershipDate: new Date().toISOString().slice(0, 10),
       status: "active",
     });
-    const updated = await visitorsRepo.updateVisitor(client, visitorId, teamId, {
-      convertedMemberId: member.id,
-    });
+    const updated = await visitorsRepo.updateVisitor(
+      client,
+      visitorId,
+      teamId,
+      {
+        convertedMemberId: member.id,
+      }
+    );
     if (!updated)
       return { ok: false, error: notFoundError("Visitante não encontrado") };
     return { ok: true, data: { member, visitor: updated } };

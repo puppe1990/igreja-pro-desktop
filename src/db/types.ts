@@ -17,12 +17,7 @@ export type Team = {
   eventCount?: number;
 };
 
-export type StaffRole =
-  | "admin"
-  | "pastor"
-  | "secretary"
-  | "leader"
-  | "other";
+export type StaffRole = "admin" | "pastor" | "secretary" | "leader" | "other";
 
 export type StaffMember = {
   id: number;

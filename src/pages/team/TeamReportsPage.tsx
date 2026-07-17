@@ -29,7 +29,10 @@ export function TeamReportsPage() {
 
   return (
     <TeamLayout team={team} activeMenuItem="reports">
-      <PageHeader title="Relatórios" subtitle="Resumo financeiro e operacional" />
+      <PageHeader
+        title="Relatórios"
+        subtitle="Resumo financeiro e operacional"
+      />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         {[
           ["Membros", stats?.totalMembers ?? 0],
@@ -41,7 +44,10 @@ export function TeamReportsPage() {
           ["Doações", money(stats?.donations ?? 0)],
           ["Saldo", money(stats?.balance ?? 0)],
         ].map(([label, value]) => (
-          <div key={String(label)} className="bg-white border border-gray-200 rounded-xl p-3">
+          <div
+            key={String(label)}
+            className="bg-white border border-gray-200 rounded-xl p-3"
+          >
             <div className="text-xs text-gray-500">{label}</div>
             <div className="text-lg font-bold">{value}</div>
           </div>
@@ -52,21 +58,33 @@ export function TeamReportsPage() {
           <h2 className="font-semibold mb-3">Últimos lançamentos</h2>
           <div className="space-y-2">
             {(stats?.recentEntries ?? []).map((entry) => (
-              <div key={entry.id} className="text-sm flex justify-between border-b border-gray-100 pb-2">
-                <span>{entry.kind} · {entry.memberName ?? "—"}</span>
+              <div
+                key={entry.id}
+                className="text-sm flex justify-between border-b border-gray-100 pb-2"
+              >
+                <span>
+                  {entry.kind} · {entry.memberName ?? "—"}
+                </span>
                 <span>{money(entry.amount)}</span>
               </div>
             ))}
-            {(stats?.recentEntries.length ?? 0) === 0 && <p className="text-sm text-gray-500">Sem lançamentos.</p>}
+            {(stats?.recentEntries.length ?? 0) === 0 && (
+              <p className="text-sm text-gray-500">Sem lançamentos.</p>
+            )}
           </div>
         </section>
         <section className="bg-white border border-gray-200 rounded-2xl p-4">
           <h2 className="font-semibold mb-3">Patrimônio</h2>
-          <p className="text-sm text-gray-600">{stats?.totalAssets ?? 0} bens · {money(stats?.assetValue ?? 0)}</p>
+          <p className="text-sm text-gray-600">
+            {stats?.totalAssets ?? 0} bens · {money(stats?.assetValue ?? 0)}
+          </p>
           <h2 className="font-semibold mt-4 mb-3">Aniversariantes do mês</h2>
           <div className="space-y-2">
             {(stats?.birthdaysThisMonth ?? []).map((m) => (
-              <div key={m.id} className="text-sm flex justify-between border-b border-gray-100 pb-2">
+              <div
+                key={m.id}
+                className="text-sm flex justify-between border-b border-gray-100 pb-2"
+              >
                 <span>{m.name}</span>
                 <span>{m.birthDate}</span>
               </div>

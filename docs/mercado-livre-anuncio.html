@@ -639,18 +639,20 @@ Qualquer duvida na instalacao, e so responder esta mensagem.</textarea>
           el.select();
         });
 
-      document.getElementById("copy-pack").addEventListener("click", async () => {
-        const pack =
-          document.getElementById("titulo").value.trim() +
-          "\n\n" +
-          document.getElementById("descricao").value.trim();
-        try {
-          await navigator.clipboard.writeText(pack);
-          setStatus(null, "Pacote copiado!");
-        } catch {
-          setStatus(null, "Selecione e copie manualmente.");
-        }
-      });
+      document
+        .getElementById("copy-pack")
+        .addEventListener("click", async () => {
+          const pack =
+            document.getElementById("titulo").value.trim() +
+            "\n\n" +
+            document.getElementById("descricao").value.trim();
+          try {
+            await navigator.clipboard.writeText(pack);
+            setStatus(null, "Pacote copiado!");
+          } catch {
+            setStatus(null, "Selecione e copie manualmente.");
+          }
+        });
 
       updateTitleCount();
     </script>

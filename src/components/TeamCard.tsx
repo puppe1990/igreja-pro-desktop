@@ -26,8 +26,7 @@ export function TeamCard({
   isDeleting = false,
   canDelete = true,
 }: TeamCardProps) {
-  const dateObj =
-    createdAt instanceof Date ? createdAt : new Date(createdAt);
+  const dateObj = createdAt instanceof Date ? createdAt : new Date(createdAt);
   const formatted = new Intl.DateTimeFormat("pt-BR", {
     year: "numeric",
     month: "long",

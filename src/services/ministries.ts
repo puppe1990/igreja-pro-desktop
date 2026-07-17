@@ -2,18 +2,15 @@ import * as ministriesRepo from "../db/repos/ministries";
 import * as teamsRepo from "../db/repos/teams";
 import type { SqlClient } from "../db/sql-client";
 import { internalError, notFoundError, validationError } from "./errors";
-import type {
-  MinistryDto,
-  MinistryMemberDto,
-  ServiceResult,
-} from "./types";
+import type { MinistryDto, MinistryMemberDto, ServiceResult } from "./types";
 
 export async function listTeamMinistries(
   client: SqlClient,
   teamId: number
 ): Promise<ServiceResult<{ ministries: MinistryDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const ministries = await ministriesRepo.listTeamMinistries(client, teamId);
     return { ok: true, data: { ministries } };
@@ -32,7 +29,8 @@ export async function createTeamMinistry(
   }
 ): Promise<ServiceResult<{ ministry: MinistryDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   const name = payload.name?.trim();
   if (!name)
     return {

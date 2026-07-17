@@ -17,8 +17,7 @@ export type ServiceError = {
 };
 
 export type ServiceResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; error: ServiceError };
+  { ok: true; data: T } | { ok: false; error: ServiceError };
 
 export type TeamDto = Team & { canDeleteTeam: boolean };
 export type StaffDto = StaffMember;

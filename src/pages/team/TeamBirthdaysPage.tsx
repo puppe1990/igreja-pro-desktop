@@ -29,19 +29,38 @@ export function TeamBirthdaysPage() {
 
   return (
     <TeamLayout team={team} activeMenuItem="birthdays">
-      <PageHeader title="Aniversariantes" subtitle="Membros por mês de nascimento" />
+      <PageHeader
+        title="Aniversariantes"
+        subtitle="Membros por mês de nascimento"
+      />
       <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-4">
-        <select className={formSelectClass + " max-w-xs"} value={month} onChange={(e) => setMonth(Number(e.target.value))}>
+        <select
+          className={formSelectClass + " max-w-xs"}
+          value={month}
+          onChange={(e) => setMonth(Number(e.target.value))}
+        >
           {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-            <option key={m} value={m}>{new Date(2000, m - 1, 1).toLocaleString("pt-BR", { month: "long" })}</option>
+            <option key={m} value={m}>
+              {new Date(2000, m - 1, 1).toLocaleString("pt-BR", {
+                month: "long",
+              })}
+            </option>
           ))}
         </select>
         {members.length === 0 ? (
-          <EmptyState icon={Cake} title="Nenhum aniversariante" message="Não há membros com aniversário neste mês." iconClassName={primaryGradientIconCircle} />
+          <EmptyState
+            icon={Cake}
+            title="Nenhum aniversariante"
+            message="Não há membros com aniversário neste mês."
+            iconClassName={primaryGradientIconCircle}
+          />
         ) : (
           <div className="space-y-2">
             {members.map((member) => (
-              <div key={member.id} className="flex justify-between border border-gray-100 rounded-xl p-3">
+              <div
+                key={member.id}
+                className="flex justify-between border border-gray-100 rounded-xl p-3"
+              >
                 <span className="font-medium">{member.name}</span>
                 <span className="text-gray-500">{member.birthDate}</span>
               </div>

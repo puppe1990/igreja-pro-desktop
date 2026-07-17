@@ -130,7 +130,9 @@ export function TeamLayout({
           </div>
           <div className="min-w-0">
             <p className="text-xs text-gray-500">Igreja Pro</p>
-            <h1 className="font-semibold text-gray-900 truncate">{team.name}</h1>
+            <h1 className="font-semibold text-gray-900 truncate">
+              {team.name}
+            </h1>
           </div>
         </div>
         <Link

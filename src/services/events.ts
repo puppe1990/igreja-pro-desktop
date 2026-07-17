@@ -10,7 +10,8 @@ export async function listTeamEvents(
   teamId: number
 ): Promise<ServiceResult<{ events: EventDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const events = await eventsRepo.listTeamEvents(client, teamId);
     return { ok: true, data: { events } };
@@ -34,7 +35,8 @@ export async function createTeamEvent(
   }
 ): Promise<ServiceResult<{ event: EventDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   const title = payload.title?.trim();
   if (!title)
     return {
@@ -106,7 +108,8 @@ export async function deleteTeamEvent(
 ): Promise<ServiceResult<null>> {
   try {
     const ok = await eventsRepo.deleteEvent(client, eventId, teamId);
-    if (!ok) return { ok: false, error: notFoundError("Evento não encontrado") };
+    if (!ok)
+      return { ok: false, error: notFoundError("Evento não encontrado") };
     return { ok: true, data: null };
   } catch {
     return { ok: false, error: internalError("Falha ao excluir evento") };

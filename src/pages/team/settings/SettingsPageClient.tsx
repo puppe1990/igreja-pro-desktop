@@ -154,7 +154,9 @@ export function SettingsPageClient({
             />
           </div>
           <div className="space-y-2">
-            <label className="text-sm font-medium">URL ou data URL do logo</label>
+            <label className="text-sm font-medium">
+              URL ou data URL do logo
+            </label>
             <Input
               value={logoUrl}
               onChange={(e) => setLogoUrl(e.target.value)}

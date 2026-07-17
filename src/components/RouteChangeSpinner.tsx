@@ -43,7 +43,5 @@ export function RouteChangeSpinner() {
 
   if (!isVisible) return null;
 
-  return (
-    <ChurchLoader fullScreen size="md" label={t.common.loading} />
-  );
+  return <ChurchLoader fullScreen size="md" label={t.common.loading} />;
 }

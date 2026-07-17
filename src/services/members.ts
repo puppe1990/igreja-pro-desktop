@@ -10,7 +10,8 @@ export async function listTeamMembers(
   teamId: number
 ): Promise<ServiceResult<{ members: MemberDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const members = await membersRepo.listTeamMembers(client, teamId);
     return { ok: true, data: { members } };
@@ -37,10 +38,14 @@ export async function createTeamMember(
   }
 ): Promise<ServiceResult<{ member: MemberDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   const name = payload.name?.trim();
   if (!name)
-    return { ok: false, error: validationError("Nome do membro é obrigatório") };
+    return {
+      ok: false,
+      error: validationError("Nome do membro é obrigatório"),
+    };
   try {
     const member = await membersRepo.createMember(client, {
       teamId,
@@ -81,7 +86,10 @@ export async function updateTeamMember(
   }>
 ): Promise<ServiceResult<{ member: MemberDto }>> {
   if (payload.name !== undefined && !payload.name.trim()) {
-    return { ok: false, error: validationError("Nome do membro é obrigatório") };
+    return {
+      ok: false,
+      error: validationError("Nome do membro é obrigatório"),
+    };
   }
   try {
     const member = await membersRepo.updateMember(client, memberId, teamId, {
@@ -103,7 +111,8 @@ export async function deleteTeamMember(
 ): Promise<ServiceResult<null>> {
   try {
     const ok = await membersRepo.deleteMember(client, memberId, teamId);
-    if (!ok) return { ok: false, error: notFoundError("Membro não encontrado") };
+    if (!ok)
+      return { ok: false, error: notFoundError("Membro não encontrado") };
     return { ok: true, data: null };
   } catch {
     return { ok: false, error: internalError("Falha ao excluir membro") };
@@ -116,7 +125,8 @@ export async function listTeamBirthdays(
   month: number
 ): Promise<ServiceResult<{ members: MemberDto[] }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const members = await membersRepo.listBirthdaysInMonth(
       client,

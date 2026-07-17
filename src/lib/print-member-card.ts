@@ -50,7 +50,11 @@ export function printMemberCard(data: MemberCardData): void {
   <script>window.onload=()=>{window.print();};</script>
 </body>
 </html>`;
-  const win = window.open("", "_blank", "noopener,noreferrer,width=480,height=640");
+  const win = window.open(
+    "",
+    "_blank",
+    "noopener,noreferrer,width=480,height=640"
+  );
   if (!win) return;
   win.document.open();
   win.document.write(html);
@@ -103,7 +107,11 @@ export function printCertificate(data: {
   <script>window.onload=()=>{window.print();};</script>
 </body>
 </html>`;
-  const win = window.open("", "_blank", "noopener,noreferrer,width=900,height=700");
+  const win = window.open(
+    "",
+    "_blank",
+    "noopener,noreferrer,width=900,height=700"
+  );
   if (!win) return;
   win.document.open();
   win.document.write(html);
@@ -112,10 +120,14 @@ export function printCertificate(data: {
 
 function escapeHtml(value: string): string {
   return value
-    .split("&").join("&amp;")
-    .split("<").join("&lt;")
-    .split(">").join("&gt;")
-    .split('"').join("&quot;");
+    .split("&")
+    .join("&amp;")
+    .split("<")
+    .join("&lt;")
+    .split(">")
+    .join("&gt;")
+    .split('"')
+    .join("&quot;");
 }
 
 function escapeAttr(value: string): string {

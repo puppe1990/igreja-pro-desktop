@@ -24,7 +24,8 @@ export async function getTeamReportStats(
   options?: { startDate?: string; endDate?: string }
 ): Promise<ServiceResult<{ stats: ReportStatsDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const [members, visitors, events, assets, entries] = await Promise.all([
       membersRepo.listTeamMembers(client, teamId),
@@ -100,7 +101,8 @@ export async function getTeamDashboard(
   teamId: number
 ): Promise<ServiceResult<{ dashboard: DashboardDto }>> {
   const team = await teamsRepo.getTeamById(client, teamId);
-  if (!team) return { ok: false, error: notFoundError("Igreja não encontrada") };
+  if (!team)
+    return { ok: false, error: notFoundError("Igreja não encontrada") };
   try {
     const now = new Date();
     const startDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
@@ -113,11 +115,7 @@ export async function getTeamDashboard(
         startDate,
         endDate,
       }),
-      membersRepo.listBirthdaysInMonth(
-        client,
-        teamId,
-        now.getMonth() + 1
-      ),
+      membersRepo.listBirthdaysInMonth(client, teamId, now.getMonth() + 1),
     ]);
 
     const tithes = sumByKind(entries, "tithe");

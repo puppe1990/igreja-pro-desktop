@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  Cake,
-  CalendarDays,
-  HandCoins,
-  UserPlus,
-  Users,
-} from "lucide-react";
+import { Cake, CalendarDays, HandCoins, UserPlus, Users } from "lucide-react";
 import * as api from "@/api/desktop-api";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { TeamLayout } from "@/components/shared/TeamLayout";
@@ -93,7 +87,9 @@ export function TeamDashboardPage() {
             <h2 className="font-semibold">Aniversariantes</h2>
           </div>
           {(dashboard?.birthdaysThisWeek.length ?? 0) === 0 ? (
-            <p className="text-sm text-gray-500">Nenhum aniversariante próximo.</p>
+            <p className="text-sm text-gray-500">
+              Nenhum aniversariante próximo.
+            </p>
           ) : (
             <ul className="space-y-2">
               {dashboard?.birthdaysThisWeek.map((item) => (

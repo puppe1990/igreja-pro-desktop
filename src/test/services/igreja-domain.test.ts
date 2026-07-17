@@ -75,10 +75,14 @@ describe("igreja domain", () => {
     );
     expect(converted.ok).toBe(true);
 
-    const ministry = await ministriesService.createTeamMinistry(client, teamId, {
-      name: "Louvor",
-      description: "Ministério de louvor",
-    });
+    const ministry = await ministriesService.createTeamMinistry(
+      client,
+      teamId,
+      {
+        name: "Louvor",
+        description: "Ministério de louvor",
+      }
+    );
     expect(ministry.ok).toBe(true);
     if (!ministry.ok) return;
 
